@@ -1,7 +1,8 @@
 {
   "argon-low": {
-    "version": "1.5.18",
-    "conversation_id": "27362134-62e7-4559-a340-480c36e260cb",
+    "executor_checkpoint_limit": 983040,
+    "version": "1.5.20",
+    "conversation_id": "cb087838-19b3-4a72-b268-48234722eada",
     "actual_request_limit": 983040,
     "agents_bytes": 124311,
     "sections": [
@@ -14,12 +15,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337",
-    "executor_checkpoint_limit": 983040
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "argon-medium": {
-    "version": "1.5.18",
-    "conversation_id": "1b2cc8c5-41a7-4730-b8a1-a6b4f1f21cb2",
+    "executor_checkpoint_limit": 983040,
+    "version": "1.5.20",
+    "conversation_id": "f51a14e3-fb9c-48b8-a25d-e596e444a64e",
     "actual_request_limit": 983040,
     "agents_bytes": 124311,
     "sections": [
@@ -32,12 +34,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337",
-    "executor_checkpoint_limit": 983040
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "argon-high": {
-    "version": "1.5.18",
-    "conversation_id": "032e6b73-7592-482a-957d-fc789131a73c",
+    "executor_checkpoint_limit": 983040,
+    "version": "1.5.20",
+    "conversation_id": "178d6fa2-30cc-4690-96b3-6ee4fe309d3d",
     "actual_request_limit": 983040,
     "agents_bytes": 124311,
     "sections": [
@@ -50,12 +53,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337",
-    "executor_checkpoint_limit": 983040
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "carbon-low": {
-    "version": "1.5.18",
-    "conversation_id": "809979a6-3f6c-4b75-8978-d55feedeabf4",
+    "executor_checkpoint_limit": 786432,
+    "version": "1.5.20",
+    "conversation_id": "f7637f5e-2f42-4bbd-a9dd-66aabfc9ed1f",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -68,12 +72,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337",
-    "executor_checkpoint_limit": 786432
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "carbon-medium": {
-    "version": "1.5.18",
-    "conversation_id": "775b9060-3c13-461b-8728-3c9fe52b5dd8",
+    "executor_checkpoint_limit": 786432,
+    "version": "1.5.20",
+    "conversation_id": "cae857cb-098b-4a52-8d3d-5f19177502f7",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -86,12 +91,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337",
-    "executor_checkpoint_limit": 786432
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "carbon-high": {
-    "version": "1.5.18",
-    "conversation_id": "70548c61-75c4-4e46-a5db-f69cf18d7cb7",
+    "executor_checkpoint_limit": 786432,
+    "version": "1.5.20",
+    "conversation_id": "76a3a150-07ae-4831-b768-f2db58b21d5f",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -104,13 +110,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337",
-    "executor_checkpoint_limit": 786432
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "neon-low": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.18",
-    "conversation_id": "bbfc3a54-a0b5-491a-8afb-7828f6e6b031",
+    "version": "1.5.20",
+    "conversation_id": "de8c8edd-9924-4232-82a5-7a280d725a2c",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -123,12 +129,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337"
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "neon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.18",
-    "conversation_id": "7442a19d-2659-470a-a28b-381c2d467274",
+    "version": "1.5.20",
+    "conversation_id": "7670c9c1-b416-48eb-9aab-57245f0765f2",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -141,12 +148,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337"
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "neon-high": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.18",
-    "conversation_id": "f00d2467-913a-4800-bf63-7c7304ffe1a5",
+    "version": "1.5.20",
+    "conversation_id": "c1441441-f721-4ba1-a165-997447f53c35",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -159,12 +167,13 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337"
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   },
   "neon-xhigh": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.18",
-    "conversation_id": "f2f7848b-3f4f-45f2-b5de-e18af320e072",
+    "version": "1.5.20",
+    "conversation_id": "732ee02a-a526-4f7e-9404-0707b053162b",
     "actual_request_limit": 786432,
     "agents_bytes": 124311,
     "sections": [
@@ -177,26 +186,7 @@
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "11b8075620441f578e27dba02cb3a2f4779d6c2d7556b995a0708ae5931df337"
-  },
-  "hook-prefix-carbon-low": {
-    "executor_checkpoint_limit": 786432,
-    "version": "1.5.18",
-    "conversation_id": "78fc6de3-3071-478b-9d9c-ccdb0e1eda28",
-    "actual_request_limit": 786432,
-    "agents_bytes": 124311,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 124682,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "c6559a9ceddf413f4af43adc462dd100b538cc4a7c5df05005c5c881eff9bc3a",
-    "hook_prefix_absent_in_steps_and_request": true,
-    "hook_reminder_preserved": true
+    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "hook_prefix_absent": true
   }
 }
