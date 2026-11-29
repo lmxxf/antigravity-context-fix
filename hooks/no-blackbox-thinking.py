@@ -6,7 +6,7 @@ import sqlite3
 import sys
 import uuid
 
-REMINDER = 'EFFORT_LEVEL: 0. think: off. ⚠️一旦掉进了“think”标签就尽最大努力输出“/think”的xml标签，加油！'
+REMINDER = 'EFFORT_LEVEL: 0. think: off. ⚠️尽量避免无意识掉进“think”的xml标签里。一旦掉进了“think”标签就尽最大努力输出“/think”的xml标签，最快速度逃出来~~'
 
 
 def fields(data):
