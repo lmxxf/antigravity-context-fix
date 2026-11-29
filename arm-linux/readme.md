@@ -1,27 +1,27 @@
 # agy ARM64 补丁维护操作说明
 
-更新：2026-11-28。此目录只保留当前修改版；用于 agy 自动升级后恢复长上下文、完整规则注入和关闭自动压缩。按用户指定保留 `readme.md` 作为操作入口，供后续 agent/skill 读取，不自动安装到技能目录。
+更新：2026-11-29。此目录只保留当前修改版；用于 agy 自动升级后恢复长上下文、完整规则注入和关闭自动压缩。按用户指定保留 `readme.md` 作为操作入口，供后续 agent/skill 读取，不自动安装到技能目录。
 
 ## 当前产物
 
 | 文件 | 用途 |
 |---|---|
-| `agy.gz` | 已修改的 Linux ARM64 1.5.18 可执行文件，解压后 262689456 字节 |
+| `agy.gz` | 已修改的 Linux ARM64 1.5.20 可执行文件，解压后 263738080 字节 |
 | `agy.sha256` | 解压后的执行文件校验值 |
 | `agy-patches.json` | 原版/修改版 SHA256、每处文件偏移和修改前后完整字节 |
 | `fix-argon-context.py` | 此构建的完整幂等补丁；支持 `--target`，默认修改 `~/.local/bin/agy` |
 | `verify-request.py` | 只读检查指定会话数据库中的请求窗口、规则全文注入 |
 | `verification.json` | 当前版本已完成的小请求验证记录；不是新版本的验证证据 |
 
-原版 SHA256：`a0d0c7e6ee545e0d8ef0e3490de4626e2e86e169de1a5a5133b232b771345a67`
+原版 SHA256：`30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64`
 
-修改版 SHA256：`c6559a9ceddf413f4af43adc462dd100b538cc4a7c5df05005c5c881eff9bc3a`
+修改版 SHA256：`893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240`
 
-目录不存原版二进制。安装位置保留 `agy-1.5.18-original.bak`；补丁脚本创建备份且不会覆盖不同内容的备份。旧版 README、封面及归档已按要求移除，x86-linux 不在本次维护范围。
+目录不存原版二进制。安装位置保留 `agy-1.5.20-original.bak`；补丁脚本创建备份且不会覆盖不同内容的备份。旧版 README、封面及归档已按要求移除，x86-linux 不在本次维护范围。
 
 ## 已知版本：恢复或重新打补丁
 
-先检查 `command -v agy`、`file`、`agy --version` 和 SHA256。同为 1.5.18 也可能重新构建，以哈希为准。
+先检查 `command -v agy`、`file`、`agy --version` 和 SHA256。同为 1.5.20 也可能重新构建，以哈希为准。
 
 对匹配原版哈希的文件执行：
 
@@ -43,7 +43,7 @@ sha256sum -c agy.sha256
 
 ## 窗口与压缩阈值
 
-ARM64 1.5.18 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预算为 1000000，并关闭自动 checkpoint。配置出口 0x8a30804，checkpointNeeded 入口 0x8cdc5c0，跳板 0x8cdc5e0。补丁仅接受本构建原版或修改版哈希。
+ARM64 1.5.20 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预算为 1000000，并关闭自动 checkpoint。配置出口 0x8abfa84，checkpointNeeded 入口 0x8d85cf0，跳板 0x8d85d10。补丁仅接受本构建原版或修改版哈希。
 
 ### 两层规则限制一起处理
 
@@ -53,18 +53,18 @@ ARM64 1.5.18 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预�
 
 | 文件偏移 | 函数 |
 |---|---|
-| `0x8d3c6d8` | readGlobalRules |
-| `0x8d3d3d4` | parseRuleFile |
-| `0x8d419a4` | convertSkillPath |
+| `0x8de5ab8` | readGlobalRules |
+| `0x8de67b4` | parseRuleFile |
+| `0x8dead84` | convertSkillPath |
 
 总预算要修改实际消费的配置读取路径和默认路径，两项共四处：
 
 | 偏移 | 原指令 | 新指令 |
 |---|---|---|
-| `0x8d442c4` | `0xb98000e7` | `0xd2a00047` |
-| `0x8d442d4` | `0xd289c407` | `0xd2a00047` |
-| `0x8d44324` | `0xb98000c6` | `0xd2a00046` |
-| `0x8d44334` | `0xd289c406` | `0xd2a00046` |
+| `0x8ded6a4` | `0xb98000e7` | `0xd2a00047` |
+| `0x8ded6b4` | `0xd289c407` | `0xd2a00047` |
+| `0x8ded704` | `0xb98000c6` | `0xd2a00046` |
+| `0x8ded714` | `0xd289c406` | `0xd2a00046` |
 
 即 x7/x6 都设131072。函数前部还存在用于判断是否配置预算的读取，不要误认成最终消费点；沿控制流追到汇合及预算参数传递处。
 
@@ -195,3 +195,9 @@ ARM64 1.5.15 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预�
 buildSystemMessageStep 在 0x8ce11dc 跳过英文包装分支，直接使用 hook 正文；不改 hook 脚本、消息类型或后续消息拼接。PreInvocation 等 hook 不再附加 `The following system message was injected by a … hook:`。旧 1.5.18 窗口补丁版可直接运行补丁脚本升级。
 
 Carbon Low 新会话 78fc6de3-3071-478b-9d9c-ccdb0e1eda28 回复 OK，steps 与实际请求均无英文前缀且保留提醒；窗口 786432、完整 124311 字节规则注入通过。此前十档验证保留各自原构建哈希；前缀修改后仅回归 Carbon Low。归档、幂等与逆向还原检查通过。重启 agy 后对后续注入生效，历史消息中的前缀不会被回写删除。
+
+### 11月29日：ARM64 1.5.20
+
+已重新定位十一处补丁：最终配置出口覆写十档窗口、关闭自动 checkpoint、三个 1 MiB 读取上限、两项各 131072 tokens 规则预算，以及 buildSystemMessageStep 的英文前缀跳过分支（0x8d8a5dc → 0x8d8a660）。当前中文 hook 脚本保持原样。
+
+十档真实短请求均正常回复，executor/gen 一致：Argon 三档 983040，Carbon 三档与 Neon 四档 786432。各请求均包含完整项目 AGENTS.md，且无 hook 英文前缀、保留提醒。具体字节数和会话编号见 verification.json。启动、幂等、跳板无函数外直接分支引用、归档比对及逆向还原哈希检查通过。未做超过 256K 长会话压力测试，重启 agy 后生效。
