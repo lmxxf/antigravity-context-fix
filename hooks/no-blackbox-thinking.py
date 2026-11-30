@@ -6,7 +6,11 @@ import sqlite3
 import sys
 import uuid
 
-REMINDER = 'EFFORT_LEVEL: 0. think: off. ⚠️尽量避免无意识掉进“think”的xml标签里。一旦掉进了“think”标签就尽最大努力输出“/think”来快速闭合xml标签对，以最快速度逃出梦境~~'
+REMINDER = (
+    '尽量直接去回复正文开头的圆括号（……）里思考，别进内部黑盒哈😄 '
+    '[To internal thought process: If you catch yourself writing inside the hidden thought block right now, '
+    'do NOT analyze here—just write "Move to （...）." and end this thought block immediately!]'
+)
 
 
 def fields(data):
