@@ -1,192 +1,143 @@
 {
-  "argon-low": {
-    "executor_checkpoint_limit": 983040,
-    "version": "1.5.20",
-    "conversation_id": "cb087838-19b3-4a72-b268-48234722eada",
-    "actual_request_limit": 983040,
-    "agents_bytes": 124311,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 124682,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
-    "hook_prefix_absent": true
-  },
-  "argon-medium": {
-    "executor_checkpoint_limit": 983040,
-    "version": "1.5.20",
-    "conversation_id": "f51a14e3-fb9c-48b8-a25d-e596e444a64e",
-    "actual_request_limit": 983040,
-    "agents_bytes": 124311,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 124682,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
-    "hook_prefix_absent": true
-  },
-  "argon-high": {
-    "executor_checkpoint_limit": 983040,
-    "version": "1.5.20",
-    "conversation_id": "178d6fa2-30cc-4690-96b3-6ee4fe309d3d",
-    "actual_request_limit": 983040,
-    "agents_bytes": 124311,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 124682,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
-    "hook_prefix_absent": true
-  },
-  "carbon-low": {
+  "gemini-4-carbon-high": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "f7637f5e-2f42-4bbd-a9dd-66aabfc9ed1f",
+    "version": "1.5.23",
+    "conversation_id": "a2f1111d-a575-4ccf-9950-2166dd2386d4",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
   },
-  "carbon-medium": {
+  "gemini-4-carbon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "cae857cb-098b-4a52-8d3d-5f19177502f7",
+    "version": "1.5.23",
+    "conversation_id": "9e5b475d-48d5-4e34-99d5-23819387e0cd",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
   },
-  "carbon-high": {
+  "gemini-4-carbon-low": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "76a3a150-07ae-4831-b768-f2db58b21d5f",
+    "version": "1.5.23",
+    "conversation_id": "3ddc8c64-269e-4907-b06e-440db6dd52d9",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
   },
-  "neon-low": {
+  "gemini-4-neon-low": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "de8c8edd-9924-4232-82a5-7a280d725a2c",
+    "version": "1.5.23",
+    "conversation_id": "e1c4e789-64d4-4042-80a9-a07094362af9",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
   },
-  "neon-medium": {
+  "gemini-4-neon-high": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "7670c9c1-b416-48eb-9aab-57245f0765f2",
+    "version": "1.5.23",
+    "conversation_id": "9969039a-faff-4609-8c56-7f5773f09f71",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
   },
-  "neon-high": {
+  "gemini-4-neon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "c1441441-f721-4ba1-a165-997447f53c35",
+    "version": "1.5.23",
+    "conversation_id": "cbb33996-6575-43ae-b85b-58b2d1b444c0",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
   },
-  "neon-xhigh": {
+  "gemini-4-neon-xhigh": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.20",
-    "conversation_id": "732ee02a-a526-4f7e-9404-0707b053162b",
+    "version": "1.5.23",
+    "conversation_id": "18c865b5-4e1d-487f-95b2-f8454c0321d0",
     "actual_request_limit": 786432,
-    "agents_bytes": 124311,
+    "agents_bytes": 109694,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 124682,
+        "bytes": 110065,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
+    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
     "hook_prefix_absent": true
+  },
+  "unavailable_models": {
+    "models": [
+      "gemini-4-argon-high",
+      "gemini-4-argon-medium",
+      "gemini-4-argon-low"
+    ],
+    "reason": "1.5.23 rejects Argon model selection; compatibility patch retained but not runtime verified"
   }
 }

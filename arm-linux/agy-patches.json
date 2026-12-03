@@ -1,71 +1,65 @@
 {
-  "version": "1.5.20",
-  "original_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
-  "patched_sha256": "893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240",
-  "size": 263738080,
+  "version": "1.5.23",
+  "original_sha256": "06216df2b020c80b012e1e931a2926e83252c45949fb985848db4d4c9d85e53b",
+  "patched_sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+  "size": 268391400,
   "patches": [
     {
-      "offset": 145488516,
+      "offset": 148179940,
       "before": "600800f9",
-      "after": "a3180b14",
+      "after": "37670b14",
       "label": "final merged checkpoint config"
     },
     {
-      "offset": 148397296,
+      "offset": 151169184,
       "before": "900b40f9f10301d13f0210ebe91b0054",
       "after": "e0031faae1031faae2031faac0035fd6",
       "label": "checkpoint false,nil"
     },
     {
-      "offset": 148397328,
-      "before": "e3130ea9e10b0da9e06700f9813840f9e00305aa20003fd6c01900b4e27740f9422040f9010400d1e07b40f940003fd6a01500b4051040f9651500b4e04f00f9e00305aa0bfec397e34f40f9631040f9a30000b5e3031faae4031faae5031faa0a000014",
-      "after": "640440f9c40200b4844040b99ff81771e00100549ff41771a00100549ff01771600100549ffc177120010054842416519f080071c90000549f28007180000054845000519f040071a8000054800000b404488852e401a072040c00b9600800f946e7f417",
+      "offset": 151169216,
+      "before": "e3130ea9e10b0da9e06700f9813840f9e00305aa20003fd6c01900b4e27740f9422040f9010400d1e07b40f940003fd6a01500b4051040f9651500b4e04f00f9e00305aa1ffac297e34f40f9631040f9a30000b5e3031faae4031faae5031faa0a000014",
+      "after": "640440f9c40200b4844040b99ff81771e00100549ff41771a00100549ff01771600100549ffc177120010054842416519f080071c90000549f28007180000054845000519f040071a8000054800000b404488852e401a072040c00b9600800f9b298f417",
       "label": "Argon Carbon Neon window override"
     },
     {
-      "offset": 148789944,
+      "offset": 151791096,
       "before": "02b88bd2",
       "after": "0202a0d2",
       "label": "file limit 1048576"
     },
     {
-      "offset": 148793268,
+      "offset": 151794420,
       "before": "02b88bd2",
       "after": "0202a0d2",
       "label": "file limit 1048576"
     },
     {
-      "offset": 148811140,
-      "before": "02b88bd2",
-      "after": "0202a0d2",
-      "label": "file limit 1048576"
-    },
-    {
-      "offset": 148821668,
+      "offset": 151823188,
       "before": "e70080b9",
       "after": "4700a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 148821684,
+      "offset": 151823204,
       "before": "07c489d2",
       "after": "4700a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 148821764,
+      "offset": 151823284,
       "before": "c60080b9",
       "after": "4600a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 148821780,
+      "offset": 151823300,
       "before": "06c489d2",
       "after": "4600a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 148415964,
+      "offset": 151188252,
       "before": "22040036",
       "after": "21000014",
       "label": "skip hook system-message English prefix wrapper"

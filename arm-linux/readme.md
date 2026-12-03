@@ -1,27 +1,27 @@
 # agy ARM64 补丁维护操作说明
 
-更新：2026-11-29。此目录只保留当前修改版；用于 agy 自动升级后恢复长上下文、完整规则注入和关闭自动压缩。按用户指定保留 `readme.md` 作为操作入口，供后续 agent/skill 读取，不自动安装到技能目录。
+更新：2026-12-04。此目录只保留当前修改版；用于 agy 自动升级后恢复长上下文、完整规则注入和关闭自动压缩。按用户指定保留 `readme.md` 作为操作入口，供后续 agent/skill 读取，不自动安装到技能目录。
 
 ## 当前产物
 
 | 文件 | 用途 |
 |---|---|
-| `agy.gz` | 已修改的 Linux ARM64 1.5.20 可执行文件，解压后 263738080 字节 |
+| `agy.gz` | 已修改的 Linux ARM64 1.5.23 可执行文件，解压后 268391400 字节 |
 | `agy.sha256` | 解压后的执行文件校验值 |
 | `agy-patches.json` | 原版/修改版 SHA256、每处文件偏移和修改前后完整字节 |
 | `fix-argon-context.py` | 此构建的完整幂等补丁；支持 `--target`，默认修改 `~/.local/bin/agy` |
 | `verify-request.py` | 只读检查指定会话数据库中的请求窗口、规则全文注入 |
 | `verification.json` | 当前版本已完成的小请求验证记录；不是新版本的验证证据 |
 
-原版 SHA256：`30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64`
+原版 SHA256：`06216df2b020c80b012e1e931a2926e83252c45949fb985848db4d4c9d85e53b`
 
-修改版 SHA256：`893e7a84681fa223e3af73610731ecd4532a54f422022717226ead0de0fbc240`
+修改版 SHA256：`57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1`
 
-目录不存原版二进制。安装位置保留 `agy-1.5.20-original.bak`；补丁脚本创建备份且不会覆盖不同内容的备份。旧版 README、封面及归档已按要求移除，x86-linux 不在本次维护范围。
+目录不存原版二进制。安装位置保留 `agy-1.5.23-original.bak`；补丁脚本创建备份且不会覆盖不同内容的备份。旧版 README、封面及归档已按要求移除，x86-linux 不在本次维护范围。
 
 ## 已知版本：恢复或重新打补丁
 
-先检查 `command -v agy`、`file`、`agy --version` 和 SHA256。同为 1.5.20 也可能重新构建，以哈希为准。
+先检查 `command -v agy`、`file`、`agy --version` 和 SHA256。同为 1.5.23 也可能重新构建，以哈希为准。
 
 对匹配原版哈希的文件执行：
 
@@ -43,28 +43,27 @@ sha256sum -c agy.sha256
 
 ## 窗口与压缩阈值
 
-ARM64 1.5.20 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预算为 1000000，并关闭自动 checkpoint。配置出口 0x8abfa84，checkpointNeeded 入口 0x8d85cf0，跳板 0x8d85d10。补丁仅接受本构建原版或修改版哈希。
+ARM64 1.5.23 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预算为 1000000，并关闭自动 checkpoint。配置出口 0x8d50be4，checkpointNeeded 入口 0x902a8a0，跳板 0x902a8c0。补丁仅接受本构建原版或修改版哈希。
 
 ### 两层规则限制一起处理
 
 单文件24000字节截断与总预算20000 tokens是两件事。只放开字节数会让整份文件超过总预算，最后完全不注入。
 
-本构建三处 `mov x2,#24000`（`0xd28bb802`）改为 `0xd2a00202`：
+1.5.23 的 convertSkillPath 已不含旧版 24000 字节读取常量。本构建两处 `mov x2,#24000`（`0xd28bb802`）改为 `0xd2a00202`：
 
 | 文件偏移 | 函数 |
 |---|---|
-| `0x8de5ab8` | readGlobalRules |
-| `0x8de67b4` | parseRuleFile |
-| `0x8dead84` | convertSkillPath |
+| `0x90c25f8` | readGlobalRules |
+| `0x90c32f4` | parseRuleFile |
 
 总预算要修改实际消费的配置读取路径和默认路径，两项共四处：
 
 | 偏移 | 原指令 | 新指令 |
 |---|---|---|
-| `0x8ded6a4` | `0xb98000e7` | `0xd2a00047` |
-| `0x8ded6b4` | `0xd289c407` | `0xd2a00047` |
-| `0x8ded704` | `0xb98000c6` | `0xd2a00046` |
-| `0x8ded714` | `0xd289c406` | `0xd2a00046` |
+| `0x90ca354` | `0xb98000e7` | `0xd2a00047` |
+| `0x90ca364` | `0xd289c407` | `0xd2a00047` |
+| `0x90ca3b4` | `0xb98000c6` | `0xd2a00046` |
+| `0x90ca3c4` | `0xd289c406` | `0xd2a00046` |
 
 即 x7/x6 都设131072。函数前部还存在用于判断是否配置预算的读取，不要误认成最终消费点；沿控制流追到汇合及预算参数传递处。
 
@@ -86,7 +85,7 @@ python3 verify-request.py <conversation_id> --agents /实际项目/AGENTS.md
 
 该脚本读取 `~/.gemini/antigravity-cli/conversations/<id>.db`。它按当前 protobuf 字段号检查 gen_metadata：ChatModelMetadata→ChatStartMetadata→ContextWindowMetadata.max_context_tokens；prompt_sections 中 user_rules 必须逐字包含本地文件，并且没有预算排除提示。新版本字段变化时先从二进制 protobuf descriptor 核对，不能把解析失败直接当补丁失败。
 
-同时核对 executor_metadata 中运行配置的 checkpoint 上限。当前 schema：executor 根字段10→CascadeConfig 字段2→CheckpointConfig 字段5；gen 根字段1→chat 字段9→start 字段10→window 字段4。脚本当前检查后者，前者用字段解析核对。
+同时核对 executor_metadata 中运行配置的 checkpoint 上限。当前 schema：executor 根字段10→CascadeConfig 字段2→CheckpointConfig 字段5；gen 根字段1→chat 字段9→start 字段10→window 字段4。脚本同时检查两处。
 
 当前构建十档真实请求结果见 verification.json；必须同时检查 executor/gen 窗口和完整规则注入。未做超过256K的长会话压力测试；1.3.5 曾达到474.8K，不能当新版验收。需要完整长会话验收时交用户运行，再检查历史是否保留及是否裁剪。
 
@@ -201,3 +200,9 @@ Carbon Low 新会话 78fc6de3-3071-478b-9d9c-ccdb0e1eda28 回复 OK，steps 与�
 已重新定位十一处补丁：最终配置出口覆写十档窗口、关闭自动 checkpoint、三个 1 MiB 读取上限、两项各 131072 tokens 规则预算，以及 buildSystemMessageStep 的英文前缀跳过分支（0x8d8a5dc → 0x8d8a660）。当前中文 hook 脚本保持原样。
 
 十档真实短请求均正常回复，executor/gen 一致：Argon 三档 983040，Carbon 三档与 Neon 四档 786432。各请求均包含完整项目 AGENTS.md，且无 hook 英文前缀、保留提醒。具体字节数和会话编号见 verification.json。启动、幂等、跳板无函数外直接分支引用、归档比对及逆向还原哈希检查通过。未做超过 256K 长会话压力测试，重启 agy 后生效。
+
+### 12月4日：ARM64 1.5.23
+
+重新定位窗口出口、checkpoint、两处规则读取点、四处规则预算及 hook 英文前缀分支，共十处补丁。技能读取函数 convertSkillPath 已重写，不再含旧的第三处 24000 字节读取常量，因此未硬套旧补丁。字段布局仍为 planner model +64、checkpoint limit +12、外层 checkpoint 指针 +16。
+
+Carbon 三档与 Neon 四档真实短请求均正常回复，executor/gen 均为 786432；109694 字节 AGENTS.md 完整注入及 hook 无英文前缀通过。Argon 三档在 1.5.23 被模型选择器拒绝，保留 983040 兼容补丁但未实测。具体会话编号见 verification.json。启动、幂等、直接分支引用、归档逐字节比对及逆向还原哈希检查通过。未做超过 256K 长会话压力测试；重启 agy 后生效。
