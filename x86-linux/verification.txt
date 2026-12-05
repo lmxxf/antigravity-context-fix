@@ -1,462 +1,73 @@
 {
-  "version": "1.5.12",
-  "baseline": {
-    "before-carbon-low": {
-      "model": 1438,
-      "executor": 512000,
-      "limit": 512000,
-      "full": false
+  "version": "1.5.25",
+  "records": [
+    {
+      "model": "gemini-4-carbon-high",
+      "conversation_id": "781c32c4-c5e0-4062-b10f-308707d54b3b",
+      "metadata": "781c32c4-c5e0-4062-b10f-308707d54b3b 786432 786432 1427 262144 True",
+      "status": "SUCCESS"
     },
-    "before-neon-xhigh": {
-      "model": 1535,
-      "executor": 512000,
-      "limit": 512000,
-      "full": false
+    {
+      "model": "gemini-4-carbon-low",
+      "conversation_id": "aaa7033f-ba88-4070-b9a1-1fcae818f3d3",
+      "metadata": "aaa7033f-ba88-4070-b9a1-1fcae818f3d3 786432 786432 1438 262144 True",
+      "status": "SUCCESS"
     },
-    "before-neon-medium": {
-      "model": 1533,
-      "executor": 512000,
-      "limit": 512000,
-      "full": false
+    {
+      "model": "gemini-4-carbon-medium",
+      "conversation_id": "7d8929bb-f546-4982-ae01-c5e5ae36e3f1",
+      "metadata": "7d8929bb-f546-4982-ae01-c5e5ae36e3f1 786432 786432 1437 262144 True",
+      "status": "SUCCESS"
     },
-    "before-neon-high": {
-      "model": 1532,
-      "executor": 512000,
-      "limit": 512000,
-      "full": false
+    {
+      "model": "gemini-4-hydrogen-high",
+      "conversation_id": "e02aa2b0-77f5-491c-aa96-67eb327a1c16",
+      "metadata": "e02aa2b0-77f5-491c-aa96-67eb327a1c16 786432 786432 1525 262144 True",
+      "status": "SUCCESS"
     },
-    "before-argon-low": {
-      "model": 1419,
-      "executor": 512000,
-      "limit": 512000,
-      "full": false
+    {
+      "model": "gemini-4-hydrogen-low",
+      "conversation_id": "2a914959-2b93-43c3-8621-126961060a28",
+      "metadata": "2a914959-2b93-43c3-8621-126961060a28 786432 786432 1527 262144 True",
+      "status": "SUCCESS"
     },
-    "before-neon-low": {
-      "model": 1534,
-      "executor": 512000,
-      "limit": 512000,
-      "full": false
+    {
+      "model": "gemini-4-hydrogen-medium",
+      "conversation_id": "bead82cb-4d2d-44f0-b2f1-3ee35c703823",
+      "metadata": "bead82cb-4d2d-44f0-b2f1-3ee35c703823 786432 786432 1526 262144 True",
+      "status": "SUCCESS"
+    },
+    {
+      "model": "gemini-4-hydrogen-xhigh",
+      "conversation_id": "604faa08-024a-407c-b815-7789144c9d73",
+      "metadata": "604faa08-024a-407c-b815-7789144c9d73 786432 786432 1528 262144 True",
+      "status": "SUCCESS"
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "conversation_id": "c0c9312a-ced8-4ccb-b0ba-8809bc1e4be3",
+      "metadata": "c0c9312a-ced8-4ccb-b0ba-8809bc1e4be3 786432 786432 1532 262144 True",
+      "status": "SUCCESS"
+    },
+    {
+      "model": "gemini-4-neon-low",
+      "conversation_id": "fe2cc942-7c4b-441a-b3ab-45aaff3fb257",
+      "metadata": "fe2cc942-7c4b-441a-b3ab-45aaff3fb257 786432 786432 1534 262144 True",
+      "status": "SUCCESS"
+    },
+    {
+      "model": "gemini-4-neon-medium",
+      "conversation_id": "6b5591f6-014d-4ee4-963e-3d5496b81971",
+      "metadata": "6b5591f6-014d-4ee4-963e-3d5496b81971 786432 786432 1533 262144 True",
+      "status": "SUCCESS"
+    },
+    {
+      "model": "gemini-4-neon-xhigh",
+      "conversation_id": "63128e15-77c4-4c81-82a3-4954f5b21a2d",
+      "metadata": "63128e15-77c4-4c81-82a3-4954f5b21a2d 786432 786432 1535 262144 True",
+      "status": "SUCCESS"
     }
-  },
-  "probes": {
-    "argon-low": {
-      "response": {
-        "conversation_id": "525dadb6-801d-47b0-9f14-bd1631ab2a61",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 11.572393489,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44657,
-          "output_tokens": 7,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44664
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "525dadb6-801d-47b0-9f14-bd1631ab2a61",
-        "actual_request_limit": 983040,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 983040,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1419,
-        "executor": 983040,
-        "limit": 983040,
-        "full": true
-      }
-    },
-    "argon-medium": {
-      "response": {
-        "conversation_id": "6eb62e43-7358-4b24-8cf5-c33006bb9941",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 6.571053587,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44659,
-          "output_tokens": 12,
-          "thinking_tokens": 7,
-          "cache_read_tokens": 0,
-          "total_tokens": 44671
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "6eb62e43-7358-4b24-8cf5-c33006bb9941",
-        "actual_request_limit": 983040,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 983040,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1418,
-        "executor": 983040,
-        "limit": 983040,
-        "full": true
-      }
-    },
-    "argon-high": {
-      "response": {
-        "conversation_id": "9ea2cf21-fc75-4d68-8a3c-68b864132a46",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 8.740802729,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44659,
-          "output_tokens": 7,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44666
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "9ea2cf21-fc75-4d68-8a3c-68b864132a46",
-        "actual_request_limit": 983040,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 983040,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1417,
-        "executor": 983040,
-        "limit": 983040,
-        "full": true
-      }
-    },
-    "carbon-low": {
-      "response": {
-        "conversation_id": "a0100551-a03f-479b-a3dd-fa394ab601ec",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 8.621893004,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44656,
-          "output_tokens": 7,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44663
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "a0100551-a03f-479b-a3dd-fa394ab601ec",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1438,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    },
-    "carbon-medium": {
-      "response": {
-        "conversation_id": "bface0fa-a8de-4e30-ac07-936a387c6275",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 7.048786988,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44652,
-          "output_tokens": 7,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44659
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "bface0fa-a8de-4e30-ac07-936a387c6275",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1437,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    },
-    "carbon-high": {
-      "response": {
-        "conversation_id": "2839024a-40d4-4c49-9d74-dcc0912659c3",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 10.852616439,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44661,
-          "output_tokens": 7,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44668
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "2839024a-40d4-4c49-9d74-dcc0912659c3",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1427,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    },
-    "neon-low": {
-      "response": {
-        "conversation_id": "c314ff72-08b7-4b1e-bb15-f12949018f89",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 7.454022696,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44826,
-          "output_tokens": 4,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44830
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "c314ff72-08b7-4b1e-bb15-f12949018f89",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1534,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    },
-    "neon-medium": {
-      "response": {
-        "conversation_id": "c91103ce-5ce4-4975-86b7-f39fadb8fec8",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 10.152488676,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44818,
-          "output_tokens": 4,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44822
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "c91103ce-5ce4-4975-86b7-f39fadb8fec8",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1533,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    },
-    "neon-high": {
-      "response": {
-        "conversation_id": "81c4f908-9f9f-4c03-86bd-95219adc3a28",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 8.117648404,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44825,
-          "output_tokens": 4,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44829
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "81c4f908-9f9f-4c03-86bd-95219adc3a28",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1532,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    },
-    "neon-xhigh": {
-      "response": {
-        "conversation_id": "744f4e19-c025-4476-91e9-8a60c90e903c",
-        "status": "SUCCESS",
-        "response": "OK\n",
-        "duration_seconds": 12.668405288,
-        "num_turns": 1,
-        "usage": {
-          "input_tokens": 44832,
-          "output_tokens": 4,
-          "thinking_tokens": 2,
-          "cache_read_tokens": 0,
-          "total_tokens": 44836
-        }
-      },
-      "verification": {
-        "version": "1.5.12",
-        "conversation_id": "744f4e19-c025-4476-91e9-8a60c90e903c",
-        "actual_request_limit": 786432,
-        "agents_bytes": 123402,
-        "sections": [
-          {
-            "title": "user_rules",
-            "bytes": 123773,
-            "contains_full_agents": true,
-            "excluded": false
-          }
-        ],
-        "executor_limit": 786432,
-        "long_context_over_256k_tested": false,
-        "sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31"
-      },
-      "metadata": {
-        "model": 1535,
-        "executor": 786432,
-        "limit": 786432,
-        "full": true
-      }
-    }
-  },
-  "binary_checks": {
-    "reverse_hash_matches": true,
-    "checkpoint_body_original": true,
-    "toggle_off_on_verified": true,
-    "cave_references": [
-      "0x88d8674",
-      "0x8c5b9cc"
-    ]
-  },
-  "auto_compact_default": "on",
-  "long_context_over_256k_tested": false,
-  "reduced_window_auto_compaction_test": {
-    "window": 60000,
-    "response": {
-      "conversation_id": "d28e4132-89af-4c67-8000-8cba379f0889",
-      "status": "SUCCESS",
-      "response": "OK\n",
-      "duration_seconds": 36.998930118,
-      "num_turns": 2,
-      "usage": {
-        "input_tokens": 118209,
-        "output_tokens": 726,
-        "thinking_tokens": 6,
-        "cache_read_tokens": 44667,
-        "total_tokens": 118935
-      }
-    },
-    "checkpoint_status": "DONE"
-  }
+  ],
+  "agents_bytes": 124311,
+  "long_context_over_256k_tested": false
 }
