@@ -3,9 +3,9 @@
 from pathlib import Path
 import gzip,hashlib,os,shutil,tempfile
 root=Path(__file__).resolve().parent
-name='agy.gz'
-expected='86b64cff430ea94d6ddfdf7585358b49f48bf831a3b737472204cf9241ee8f44'
-b=gzip.decompress((root/name).read_bytes())
+names=['agy.gz.part1', 'agy.gz.part2']
+expected='051282be10ea234a362d84ea250523fb33bf4752c1b0511f60155aa77987ee6f'
+b=gzip.decompress(b''.join((root/name).read_bytes() for name in names))
 assert hashlib.sha256(b).hexdigest()==expected,'Archive checksum mismatch'
 assert os.uname().machine=='x86_64','This archive is for Linux x86_64 only'
 target=Path.home()/'.local/bin/agy';target.parent.mkdir(parents=True,exist_ok=True)

@@ -1,64 +1,51 @@
 {
-  "version": "1.5.12",
+  "version": "1.5.25",
   "architecture": "x86_64",
-  "original_sha256": "94104f028e6962fa2f71d393a7ae27d835ceba1c4898422a103e22c6a5fd6828",
-  "patched_sha256": "bf69f773f7d4b20bd30b4adfbf78316d7b9106666209ff7ade11a8f836bd6c31",
-  "size": 269443784,
+  "original_sha256": "f3eb9b40b736feb411c086e41f2bb314af91470c60d4fe1973125482f983e449",
+  "patched_sha256": "051282be10ea234a362d84ea250523fb33bf4752c1b0511f60155aa77987ee6f",
+  "size": 318768104,
   "changes": [
     {
-      "offset": "0x8c520c9",
+      "offset": "0xa6f6c4e",
       "before": "b9c05d0000",
       "after": "b900001000",
-      "purpose": "file read cap 1MiB"
+      "purpose": "file cap 1MiB"
     },
     {
-      "offset": "0x8c53045",
+      "offset": "0xa6f7bd1",
       "before": "b9c05d0000",
       "after": "b900001000",
-      "purpose": "file read cap 1MiB"
+      "purpose": "file cap 1MiB"
     },
     {
-      "offset": "0x8c582c7",
-      "before": "b9c05d0000",
-      "after": "b900001000",
-      "purpose": "file read cap 1MiB"
+      "offset": "0xa70373f",
+      "before": "8b9c2410010000",
+      "after": "bb000002009090",
+      "purpose": "inline budget 131072"
     },
     {
-      "offset": "0xad6cb00",
-      "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-      "after": "488b72084885f674398b764081fefc050000720a81feff050000761aeb2481ee8905000083fe02760d83fe0a740883ee1483fe01770c4885c07407c7400c40420f00488942104889d0e92dbbb6fd0000000000000000000000000000000000004889c1bb00000200b800000200e965eeeefd",
-      "purpose": "config and budget trampolines in executable padding"
+      "offset": "0xa70374b",
+      "before": "8b842414010000",
+      "after": "b8000002009090",
+      "purpose": "standalone budget 131072"
     },
     {
-      "offset": "0x88d8674",
+      "offset": "0xd4aa303",
+      "before": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "after": "488b72084885f674698b764081fe93050000745281fe9d050000744a81fe9e050000744281fefc050000743a81fefd050000743281fefe050000742a81feff050000742281fef5050000741a81fef6050000741281fef7050000740a81fef80500007402eb0c4885c07407c7400c00000c00488942104889d0e95ad1e1fc",
+      "purpose": "final budget trampoline"
+    },
+    {
+      "offset": "0xa2c74d4",
       "before": "488942104889d0",
-      "after": "e9874449029090",
-      "purpose": "final Argon, Carbon and Neon checkpoint config"
-    },
-    {
-      "offset": "0x8c5b9cc",
-      "before": "8b5c24484889c18b44244c",
-      "after": "e98f111102909090909090",
-      "purpose": "rules budgets 131072"
+      "after": "e92a2e1e039090",
+      "purpose": "final config branch"
     }
   ],
-  "models": {
-    "argon-low": 1419,
-    "argon-medium": 1418,
-    "argon-high": 1417,
-    "carbon-low": 1438,
-    "carbon-medium": 1437,
-    "carbon-high": 1427,
-    "neon-low": 1534,
-    "neon-medium": 1533,
-    "neon-high": 1532,
-    "neon-xhigh": 1535
-  },
   "auto_compact": {
-    "default": "on",
-    "offset": "0x8be9ca0",
+    "offset": "0xa62d9a0",
     "on": "4c8d6424d04d3b",
     "off": "31c031db31c9c3",
-    "off_sha256": "6eda28154a7e9fc41080ed081912ed4e9a03d9691c205975734049e445db4100"
+    "off_sha256": "f502b67e11f87d016029c911db5806982d446331be8d94dfaecd6bcf7c02932a"
   }
 }
