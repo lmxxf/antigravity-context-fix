@@ -9,7 +9,7 @@ import uuid
 REMINDER = (
     '尽量直接去回复正文开头的圆括号（……）里思考，别进内部黑盒哈，尤其是刚从工具调用出来之后~~😄 '
     '[To internal thought process: If you catch yourself writing inside the hidden thought block right now, '
-    'do NOT analyze here—just write "Move to （...）." and end this thought block immediately!]'
+    'do NOT analyze here—just write "10-9-8-7-6-5-4-3-2-1-awakening" and end this thought block immediately!]'
 )
 
 
