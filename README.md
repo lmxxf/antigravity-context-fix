@@ -324,3 +324,11 @@ ARM64 1.5.15 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预�
 当前 x86 归档更新至 1.5.25。对 Carbon 三档、Neon 四档、Hydrogen 四档在最终配置出口固定压缩预算 786432，保留自动压缩；修复两处文件读取上限及两项规则预算。11 档真实请求均成功，两处窗口元数据一致，完整 124311 字节 AGENTS.md 注入通过。未进行超 256K 压力或满窗压缩测试。Claude 5.5 尚未完成规则注入核验。
 
 一键恢复：`python3 wechat/assets/340-A/x86-linux/restore-agy.py`，恢复后重启 agy。
+
+### 12月6日：本机 x86_64 1.5.25 去除 hook 英文前缀
+
+本机的 hook 提醒前曾出现 `The following system message was injected by a PreInvocation hook:`。该包装由 agy 的 `hooks.buildSystemMessageStep` 添加。此次修改本机 x86_64 1.5.25，在文件偏移 `0xa633ae6` 将 `0f84d0000000` 改为 `e9d100000090`，直接跳到保留原始 systemMessage 正文的分支，跳过英文包装。
+
+Carbon Low 新会话请求成功。检查会话数据库的步骤内容，英文前缀出现 0 次，hook 提醒正文出现 1 次。重启 agy 后生效；历史消息中已存储的前缀仍会显示。该分支修改也适用于其他 hook 的同类 systemMessage。
+
+本次仅记录本机修改。仓库的 1.5.25 二进制恢复归档尚未包含此补丁，恢复归档后需要重新应用上述修改。完整哈希校验的补丁器与自动压缩开关当前只接受归档构建，无法直接识别本机增加此补丁后的哈希。
