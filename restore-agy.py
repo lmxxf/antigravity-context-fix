@@ -28,7 +28,8 @@ def restore(arch, target):
     source = root / folder
     metadata = json.loads((source / manifest).read_text())
     expected = metadata['patched_sha256']
-    data = gzip.decompress((source / 'agy.gz').read_bytes())
+    parts = ['agy.gz.part0', 'agy.gz.part1'] if arch == 'arm' else ['agy.gz']
+    data = gzip.decompress(b''.join((source / name).read_bytes() for name in parts))
     if len(data) != metadata['size'] or sha256(data) != expected:
         raise ValueError('Archive size or SHA256 mismatch')
     if data[:6] != b'\x7fELF\x02\x01' or struct.unpack_from('<H', data, 18)[0] != elf_machine:

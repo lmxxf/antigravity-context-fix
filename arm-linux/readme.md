@@ -1,27 +1,27 @@
 # agy ARM64 补丁维护操作说明
 
-更新：2026-12-04。此目录只保留当前修改版；用于 agy 自动升级后恢复长上下文、完整规则注入和关闭自动压缩。按用户指定保留 `readme.md` 作为操作入口，供后续 agent/skill 读取，不自动安装到技能目录。
+更新：2026-12-12。此目录只保留当前修改版；用于 agy 自动升级后恢复长上下文、完整规则注入和关闭自动压缩。按用户指定保留 `readme.md` 作为操作入口，供后续 agent/skill 读取，不自动安装到技能目录。
 
 ## 当前产物
 
 | 文件 | 用途 |
 |---|---|
-| `agy.gz` | 已修改的 Linux ARM64 1.5.23 可执行文件，解压后 268391400 字节 |
+| `agy.gz.part0` 和 `agy.gz.part1` | 已修改的 Linux ARM64 1.5.30 可执行文件，解压后 324162536 字节 |
 | `agy.sha256` | 解压后的执行文件校验值 |
 | `agy-patches.json` | 原版/修改版 SHA256、每处文件偏移和修改前后完整字节 |
 | `fix-argon-context.py` | 此构建的完整幂等补丁；支持 `--target`，默认修改 `~/.local/bin/agy` |
 | `verify-request.py` | 只读检查指定会话数据库中的请求窗口、规则全文注入 |
 | `verification.json` | 当前版本已完成的小请求验证记录；不是新版本的验证证据 |
 
-原版 SHA256：`06216df2b020c80b012e1e931a2926e83252c45949fb985848db4d4c9d85e53b`
+原版 SHA256：`6c4c301c7aaf7387d9dfd79fdee3a6807b7a65834e99b9652be7162e063c29df`
 
-修改版 SHA256：`57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1`
+修改版 SHA256：`bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7`
 
-目录不存原版二进制。安装位置保留 `agy-1.5.23-original.bak`；补丁脚本创建备份且不会覆盖不同内容的备份。旧版 README、封面及归档已按要求移除，x86-linux 不在本次维护范围。
+目录不存原版二进制。安装位置保留 `agy-1.5.30-original.bak`；补丁脚本创建备份且不会覆盖不同内容的备份。旧版 README、封面及归档已按要求移除，x86-linux 不在本次维护范围。
 
 ## 已知版本：恢复或重新打补丁
 
-先检查 `command -v agy`、`file`、`agy --version` 和 SHA256。同为 1.5.23 也可能重新构建，以哈希为准。
+先检查 `command -v agy`、`file`、`agy --version` 和 SHA256。同为 1.5.30 也可能重新构建，以哈希为准。
 
 对匹配原版哈希的文件执行：
 
@@ -34,7 +34,7 @@ python3 fix-argon-context.py
 解包归档用于检查或恢复（当前目录已有解包文件时先确认它的用途）：
 
 ```bash
-gzip -dk agy.gz
+cat agy.gz.part0 agy.gz.part1 | gzip -dc > agy
 chmod +x agy
 sha256sum -c agy.sha256
 ```
@@ -43,27 +43,27 @@ sha256sum -c agy.sha256
 
 ## 窗口与压缩阈值
 
-ARM64 1.5.23 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预算为 1000000，并关闭自动 checkpoint。配置出口 0x8d50be4，checkpointNeeded 入口 0x902a8a0，跳板 0x902a8c0。补丁仅接受本构建原版或修改版哈希。
+ARM64 1.5.30 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预算为 1000000，并关闭自动 checkpoint。配置出口 0xa979658，checkpointNeeded 入口 0xad01d90，跳板 0xad01db0。补丁仅接受本构建原版或修改版哈希。
 
 ### 两层规则限制一起处理
 
 单文件24000字节截断与总预算20000 tokens是两件事。只放开字节数会让整份文件超过总预算，最后完全不注入。
 
-1.5.23 的 convertSkillPath 已不含旧版 24000 字节读取常量。本构建两处 `mov x2,#24000`（`0xd28bb802`）改为 `0xd2a00202`：
+1.5.30 的 convertSkillPath 已不含旧版 24000 字节读取常量。本构建两处 `mov x2,#24000`（`0xd28bb802`）改为 `0xd2a00202`：
 
 | 文件偏移 | 函数 |
 |---|---|
-| `0x90c25f8` | readGlobalRules |
-| `0x90c32f4` | parseRuleFile |
+| `0xad83c24` | readGlobalRules |
+| `0xad84918` | parseRuleFile |
 
 总预算要修改实际消费的配置读取路径和默认路径，两项共四处：
 
 | 偏移 | 原指令 | 新指令 |
 |---|---|---|
-| `0x90ca354` | `0xb98000e7` | `0xd2a00047` |
-| `0x90ca364` | `0xd289c407` | `0xd2a00047` |
-| `0x90ca3b4` | `0xb98000c6` | `0xd2a00046` |
-| `0x90ca3c4` | `0xd289c406` | `0xd2a00046` |
+| `0xad8e714` | `0xb98000e7` | `0xd2a00047` |
+| `0xad8e724` | `0xd289c407` | `0xd2a00047` |
+| `0xad8e778` | `0xb98000c6` | `0xd2a00046` |
+| `0xad8e788` | `0xd289c406` | `0xd2a00046` |
 
 即 x7/x6 都设131072。函数前部还存在用于判断是否配置预算的读取，不要误认成最终消费点；沿控制流追到汇合及预算参数传递处。
 
@@ -74,24 +74,24 @@ ARM64 1.5.23 在最终配置出口覆写 Argon、Carbon、Neon 十档窗口预�
 先检查 `--version` 能启动和重复运行脚本幂等，再发一条不调用工具的小请求；启动成功不代表补丁生效。在包含实际 AGENTS.md 的项目根目录开新会话：
 
 ```bash
-agy --model gemini-4-argon-low --print '只回复 OK，不调用工具。' --print-timeout 45s --output-format json
+agy --model gemini-4-carbon-low --print '只回复 OK，不调用工具。' --print-timeout 45s --output-format json
 ```
 
 取输出的 conversation_id，运行：
 
 ```bash
-python3 verify-request.py <conversation_id> --agents /实际项目/AGENTS.md
+python3 verify-request.py <conversation_id> --agents /实际项目/AGENTS.md --expected-limit 786432
 ```
 
 该脚本读取 `~/.gemini/antigravity-cli/conversations/<id>.db`。它按当前 protobuf 字段号检查 gen_metadata：ChatModelMetadata→ChatStartMetadata→ContextWindowMetadata.max_context_tokens；prompt_sections 中 user_rules 必须逐字包含本地文件，并且没有预算排除提示。新版本字段变化时先从二进制 protobuf descriptor 核对，不能把解析失败直接当补丁失败。
 
 同时核对 executor_metadata 中运行配置的 checkpoint 上限。当前 schema：executor 根字段10→CascadeConfig 字段2→CheckpointConfig 字段5；gen 根字段1→chat 字段9→start 字段10→window 字段4。脚本同时检查两处。
 
-当前构建十档真实请求结果见 verification.json；必须同时检查 executor/gen 窗口和完整规则注入。未做超过256K的长会话压力测试；1.3.5 曾达到474.8K，不能当新版验收。需要完整长会话验收时交用户运行，再检查历史是否保留及是否裁剪。
+当前构建 Carbon 和 Neon 七档真实请求结果见 verification.json；必须同时检查 executor/gen 窗口和完整规则注入。未做超过256K的长会话压力测试；1.3.5 曾达到474.8K，不能当新版验收。需要完整长会话验收时交用户运行，再检查历史是否保留及是否裁剪。
 
 ## 每次更新本目录
 
-确认本机补丁验证通过后，更新同名文件，不堆 v1/v2。以当前安装文件生成 `agy.gz`，同步哈希、补丁脚本、字节清单与验证记录；解压逐字节比对安装版，并将补丁清单逆向恢复的原版哈希对上，以免归档和脚本来自不同构建。
+确认本机补丁验证通过后，更新同名文件，不堆 v1/v2。以当前安装文件生成 `agy.gz.part0` 和 `agy.gz.part1`，同步哈希、补丁脚本、字节清单与验证记录；解压逐字节比对安装版，并将补丁清单逆向恢复的原版哈希对上，以免归档和脚本来自不同构建。
 
 更新本文的版本、大小、定位和验证边界。操作完成后提示重启正在运行的 agy；新会话可重新加载完整规则，旧会话已丢的内容不会自动恢复。不改 git index，不自动提交或发布。
 
@@ -206,3 +206,7 @@ Carbon Low 新会话 78fc6de3-3071-478b-9d9c-ccdb0e1eda28 回复 OK，steps 与�
 重新定位窗口出口、checkpoint、两处规则读取点、四处规则预算及 hook 英文前缀分支，共十处补丁。技能读取函数 convertSkillPath 已重写，不再含旧的第三处 24000 字节读取常量，因此未硬套旧补丁。字段布局仍为 planner model +64、checkpoint limit +12、外层 checkpoint 指针 +16。
 
 Carbon 三档与 Neon 四档真实短请求均正常回复，executor/gen 均为 786432；109694 字节 AGENTS.md 完整注入及 hook 无英文前缀通过。Argon 三档在 1.5.23 被模型选择器拒绝，保留 983040 兼容补丁但未实测。具体会话编号见 verification.json。启动、幂等、直接分支引用、归档逐字节比对及逆向还原哈希检查通过。未做超过 256K 长会话压力测试；重启 agy 后生效。
+
+### 12月12日 ARM64 1.5.30
+
+配置出口改用 x8 保存外层配置，规则预算移到 applyTruncation。保留关闭自动 checkpoint 和去除 hook 英文前缀的修改。Carbon 三档和 Neon 四档短请求的 executor 与 gen 均为 786432，全部加载 111299 字节 AGENTS.md，均未出现 hook 英文前缀。未做超过 256K 的压力测试。ARM 归档分为 agy.gz.part0 和 agy.gz.part1，恢复脚本自动合并并校验。

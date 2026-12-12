@@ -1,143 +1,135 @@
 {
-  "gemini-4-carbon-high": {
-    "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "a2f1111d-a575-4ccf-9950-2166dd2386d4",
-    "actual_request_limit": 786432,
-    "agents_bytes": 109694,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 110065,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
-    "hook_prefix_absent": true
-  },
   "gemini-4-carbon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "9e5b475d-48d5-4e34-99d5-23819387e0cd",
+    "version": "1.5.30",
+    "conversation_id": "13fd5544-a0f2-4550-b6e6-e9a27256179f",
     "actual_request_limit": 786432,
-    "agents_bytes": 109694,
+    "agents_bytes": 111299,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 110065,
+        "bytes": 111670,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
     "hook_prefix_absent": true
   },
   "gemini-4-carbon-low": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "3ddc8c64-269e-4907-b06e-440db6dd52d9",
+    "version": "1.5.30",
+    "conversation_id": "ec94183b-909f-4dea-906b-35810b23d284",
     "actual_request_limit": 786432,
-    "agents_bytes": 109694,
+    "agents_bytes": 111299,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 110065,
+        "bytes": 111670,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
+    "hook_prefix_absent": true
+  },
+  "gemini-4-carbon-high": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.5.30",
+    "conversation_id": "a80443d0-7b05-4d13-9d30-d65ebc1122cd",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111299,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 111670,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "response": "OK",
+    "long_context_over_256k_tested": false,
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
     "hook_prefix_absent": true
   },
   "gemini-4-neon-low": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "e1c4e789-64d4-4042-80a9-a07094362af9",
+    "version": "1.5.30",
+    "conversation_id": "8a1d750a-05e9-4bee-9489-6247208cf46d",
     "actual_request_limit": 786432,
-    "agents_bytes": 109694,
+    "agents_bytes": 111299,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 110065,
+        "bytes": 111670,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
     "hook_prefix_absent": true
   },
   "gemini-4-neon-high": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "9969039a-faff-4609-8c56-7f5773f09f71",
+    "version": "1.5.30",
+    "conversation_id": "d64ac0eb-4a28-4c40-810a-212088cd3cc9",
     "actual_request_limit": 786432,
-    "agents_bytes": 109694,
+    "agents_bytes": 111299,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 110065,
+        "bytes": 111670,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
     "hook_prefix_absent": true
   },
   "gemini-4-neon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "cbb33996-6575-43ae-b85b-58b2d1b444c0",
+    "version": "1.5.30",
+    "conversation_id": "8d44b093-4b0d-47d4-aca4-7587af355505",
     "actual_request_limit": 786432,
-    "agents_bytes": 109694,
+    "agents_bytes": 111299,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 110065,
+        "bytes": 111670,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
     "hook_prefix_absent": true
   },
   "gemini-4-neon-xhigh": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.23",
-    "conversation_id": "18c865b5-4e1d-487f-95b2-f8454c0321d0",
+    "version": "1.5.30",
+    "conversation_id": "f6f3fcc3-b8be-40aa-a648-cbe030742c7b",
     "actual_request_limit": 786432,
-    "agents_bytes": 109694,
+    "agents_bytes": 111299,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 110065,
+        "bytes": 111670,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
     "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "57d2c5935e2b3ca1a07db1af1edd1e4d8dd47a340fd75124802523149700c2b1",
+    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
     "hook_prefix_absent": true
-  },
-  "unavailable_models": {
-    "models": [
-      "gemini-4-argon-high",
-      "gemini-4-argon-medium",
-      "gemini-4-argon-low"
-    ],
-    "reason": "1.5.23 rejects Argon model selection; compatibility patch retained but not runtime verified"
   }
 }
