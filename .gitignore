@@ -1,0 +1,5 @@
+*.gz
+*.gz.part*
+agy
+agy.orig
+agy.bak
