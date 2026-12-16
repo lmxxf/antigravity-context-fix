@@ -6,6 +6,31 @@
 
 我们查了本地 SQLite 会话数据库。真实请求的 `max_context_tokens` 写着 **256000**，而不是面板上的1M。这里发生的是发送前裁剪历史，并没有生成摘要；所以关闭自动总结解决不了问题。
 
+## macOS ARM64 1.5.32（12 月 16 日）
+
+Mac 版只提供补丁脚本和十处修改清单。请使用原版 Mach-O 文件，Linux 恢复包不适用。需要 Python 3.10 以上和系统 codesign。脚本校验原版 SHA256、修改前字节、签名和输出 SHA256，输出路径已存在时会停止。
+
+退出 agy 后，在仓库根目录执行。以下命令假设 agy 安装在 ~/.local/bin，备份路径已存在时请先核对备份。
+
+```bash
+export AGY_CLI_DISABLE_AUTO_UPDATE=true
+mkdir -p ~/.local/share/agy-patches
+python3 arm-macos/patch.py ~/.local/bin/agy ~/.local/bin/agy.new &&
+  cp -p -n ~/.local/bin/agy ~/.local/share/agy-patches/agy-1.5.32.original &&
+  cmp ~/.local/bin/agy ~/.local/share/agy-patches/agy-1.5.32.original &&
+  mv ~/.local/bin/agy.new ~/.local/bin/agy
+```
+
+修改后使用本地临时签名（ad hoc），原厂签名保留在备份中。回滚时退出 agy，再执行 `cp -p ~/.local/share/agy-patches/agy-1.5.32.original ~/.local/bin/agy`。要让新开的 zsh 持续禁用自动升级，把上面的 export 行写入 `~/.zshenv`。全局 hook 另按下节安装。
+
+沿用 ARM 版十档窗口覆写，关闭自动 checkpoint，规则文件读取上限为 1 MiB，两项规则预算各 131072 tokens，跳过 hook 英文前缀。Carbon Low 实际短请求返回 OK，executor 和 gen 两处窗口均为 786432，完整加载 112233 字节的测试 AGENTS.md。未实测其他档位或超过 256K 的长会话。
+
+可复用 Linux 目录里的 SQLite 校验脚本，传入测试会话 ID 和当时的规则文件。
+
+```bash
+python3 arm-linux/verify-request.py "$CONVERSATION_ID" --agents ./AGENTS.md --expected-limit 786432 --version-label 1.5.32
+```
+
 ## 消息提醒与上下文长度 hook
 
 [全局 hook 安装与维护说明](hooks/README.md)：提醒少用黑盒思维链，并注入最近一次请求的上下文长度、窗口上限和占比。与二进制补丁独立；修改提示词看 `hooks/no-blackbox-thinking.py` 顶部的 `REMINDER`。

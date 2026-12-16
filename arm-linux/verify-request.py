@@ -20,6 +20,7 @@ def get(b,k):return next(v for f,w,v in fields(b) if f==k)
 import argparse
 a=argparse.ArgumentParser()
 a.add_argument('conversation_id')
+a.add_argument('--version-label', default='1.5.30')
 a.add_argument('--agents', type=Path, required=True)
 a.add_argument('--binary', type=Path, default=Path.home()/'.local/bin/agy')
 a.add_argument('--expected-limit', type=int, default=983040)
@@ -40,6 +41,6 @@ executor=c.execute('select data from executor_metadata where idx=0').fetchone()[
 executor_limit=get(get(get(executor,10),2),5)
 assert executor_limit==limit==args.expected_limit
 assert any(v['contains_full_agents'] and not v['excluded'] for v in sections)
-r=dict(executor_checkpoint_limit=executor_limit,version='1.5.30',conversation_id=cid,actual_request_limit=limit,agents_bytes=len(original),sections=sections,response='OK',long_context_over_256k_tested=False,sha256=hashlib.sha256(args.binary.read_bytes()).hexdigest())
+r=dict(executor_checkpoint_limit=executor_limit,version=args.version_label,conversation_id=cid,actual_request_limit=limit,agents_bytes=len(original),sections=sections,long_context_over_256k_tested=False,sha256=hashlib.sha256(args.binary.read_bytes()).hexdigest())
 if args.output:args.output.write_text(json.dumps(r,indent=2)+'\n')
 print(json.dumps(r,indent=2))
