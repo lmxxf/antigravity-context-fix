@@ -440,3 +440,11 @@ export AGY_CLI_AUTO_COMPACT_OVERRIDE=786432
 已有终端先执行 `source ~/.zshrc`，再启动 agy。该设置会影响从这个 shell 启动的其他模型，换模型时要重新核对。它指定的是自动压缩阈值，不能替代后端窗口补丁。
 
 **验证边界**：短会话已确认面板恢复到 786.4K，跨档后新请求的两处窗口也都是 786432。没有拿原来那条 546K 会话试发下一轮，尚不能据此判断超过 512K 的历史能否完整保留。
+
+### 12月20日：本机 macOS ARM64 1.6.1
+
+升级后重新定位配置出口、自动 checkpoint、规则读取与预算、hook 英文前缀等修改点，沿用 1.5.32 的十档窗口覆写，关闭自动 checkpoint。两处规则文件读取上限提高到 1 MiB，两项规则预算各提高到 131072 tokens。修改版已在本机安装，临时签名校验通过。新开的交互式 zsh 仍为 `AGY_CLI_DISABLE_AUTO_UPDATE=true` 和 `AGY_CLI_AUTO_COMPACT_OVERRIDE=786432`。
+
+Carbon Low、Medium、High 三档独立短会话均回复 OK。逐条核对 SQLite，executor 和 gen 窗口均为 786432，`user_rules` 逐字包含测试用 `AGENTS.md` 的全部 112233 字节。每条会话均有一次 hook 提醒正文，英文前缀出现 0 次。未做超过 256K 的长会话测试，也未复测跨档恢复时的面板或在原 546K 会话中续发消息。
+
+本次仅记录本机修改。原版备份为 `~/.local/share/agy-patches/agy-1.6.1.original`，补丁脚本、修改清单和验证记录在 `~/.local/share/agy-patches/1.6.1/`。仓库 `arm-macos/` 中的脚本仍适用于 1.5.32，不能直接用于 1.6.1。
