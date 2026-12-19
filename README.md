@@ -23,7 +23,7 @@ python3 arm-macos/patch.py ~/.local/bin/agy ~/.local/bin/agy.new &&
 
 修改后使用本地临时签名（ad hoc），原厂签名保留在备份中。回滚时退出 agy，再执行 `cp -p ~/.local/share/agy-patches/agy-1.5.32.original ~/.local/bin/agy`。要让新开的 zsh 持续禁用自动升级，把上面的 export 行写入 `~/.zshenv`。全局 hook 另按下节安装。
 
-沿用 ARM 版十档窗口覆写，关闭自动 checkpoint，规则文件读取上限为 1 MiB，两项规则预算各 131072 tokens，跳过 hook 英文前缀。Carbon Low 实际短请求返回 OK，executor 和 gen 两处窗口均为 786432，完整加载 112233 字节的测试 AGENTS.md。未实测其他档位或超过 256K 的长会话。
+沿用 ARM 版十档窗口覆写，关闭自动 checkpoint，规则文件读取上限为 1 MiB，两项规则预算各 131072 tokens，跳过 hook 英文前缀。12 月 16 日只测了 Carbon Low，短请求返回 OK，executor 和 gen 两处窗口均为 786432，完整加载 112233 字节的测试 AGENTS.md。三档复测结果见文末 12 月 19 日的记录。
 
 可复用 Linux 目录里的 SQLite 校验脚本，传入测试会话 ID 和当时的规则文件。
 
@@ -382,3 +382,61 @@ Carbon Low 新会话请求成功。检查会话数据库的步骤内容，英文
 ### 12月12日 ARM64 1.5.30
 
 配置出口改用 x8 保存外层配置，规则预算移到 applyTruncation。保留关闭自动 checkpoint 和去除 hook 英文前缀的修改。Carbon 三档和 Neon 四档短请求的 executor 与 gen 均为 786432，全部加载 111299 字节 AGENTS.md，均未出现 hook 英文前缀。未做超过 256K 的压力测试。ARM 归档分为 agy.gz.part0 和 agy.gz.part1，恢复脚本自动合并并校验。
+
+### 12月19日：跨档恢复旧会话，Carbon 又显示 512K（macOS ARM64 1.5.32）
+
+**恢复后先敲 `/context`，再发消息。** 如果刚换过模型或推理档位，第一条成功的新请求就可能让面板恢复正常，掩盖刚才的异常。
+
+最早的线索是终端突然冒出一行类似 `Carbon High → Helium Medium` 的提示，具体字样没记下来。我觉得奇怪，按 Ctrl-C 退出再进去，恢复昨天的长会话，看到的是：
+
+```text
+Gemini Carbon (Medium) · 546.3k/512.0k tokens (100.0%)
+Auto-compact at 512.0k tokens (server default)
+```
+
+#### 先核对选中的模型
+
+自动升级已关闭，二进制 SHA256 与 12 月 16 日补丁版一致。选择器里的 `Gemini 4 Carbon (High)` 改名为 `Gemini Carbon (High)`，命令行 ID 仍带数字 4。当天 11:56:28，本机日志记录了一次旧名称的解析结果：
+
+```text
+model alias "Gemini 4 Carbon (High)" resolved to "Gemini Neon (High)"
+```
+
+日志里是 Neon，和印象中的 Helium 不同，不能认定是同一次切换。用 `agy models` 核对当前列表，再用 `--model` 指定完整 ID。三档各发一条新请求，SQLite 中的结果如下。
+
+| 命令行 ID | 内部编号 | executor / gen 窗口 |
+|---|---:|---:|
+| `gemini-4-carbon-high` | 1427 | 786432 / 786432 |
+| `gemini-4-carbon-medium` | 1437 | 786432 / 786432 |
+| `gemini-4-carbon-low` | 1438 | 786432 / 786432 |
+
+#### 再核对恢复时的窗口
+
+长会话最后一条请求是 Neon High（1532，补丁已覆盖），使用量 546253，窗口 786432。切到 Carbon Medium 后，面板沿用了上次的使用量，却把上限换成了 512000。用短会话做对照，单在 Carbon 内换档也能复现。
+
+| 上次请求 → 恢复时选择 | 查看时机 | `/context` |
+|---|---|---|
+| Medium → Medium | 发消息前 | 13.4K / 786.4K |
+| High → Medium | 发消息前 | 13.4K / 512.0K |
+| High → Medium | 同一测试会话，启动时显式指定 786432 | 13.4K / 786.4K |
+| Low → Medium | 另一条测试会话，成功发一轮后再次恢复 | 13.9K / 786.4K |
+
+1.5.32 的面板通过 `EffectiveContextWindow` 和 `ServerContextWindow` 计算上限。切换模型后，`isStaleServerContextLimit` 可能判定上次请求的上限已过期，面板随即回退到当前模型的默认值。只验新请求的 executor 和 gen 会漏掉这个时段。
+
+#### 临时处理
+
+在这台已打补丁的 Mac 上，单次恢复最近的会话可用：
+
+```bash
+AGY_CLI_AUTO_COMPACT_OVERRIDE=786432 agy -c
+```
+
+要让新开的交互式 zsh 默认使用这个值，在 `~/.zshrc` 加一行：
+
+```bash
+export AGY_CLI_AUTO_COMPACT_OVERRIDE=786432
+```
+
+已有终端先执行 `source ~/.zshrc`，再启动 agy。该设置会影响从这个 shell 启动的其他模型，换模型时要重新核对。它指定的是自动压缩阈值，不能替代后端窗口补丁。
+
+**验证边界**：短会话已确认面板恢复到 786.4K，跨档后新请求的两处窗口也都是 786432。没有拿原来那条 546K 会话试发下一轮，尚不能据此判断超过 512K 的历史能否完整保留。
