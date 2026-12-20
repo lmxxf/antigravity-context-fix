@@ -20,10 +20,10 @@ def get(b,k):return next(v for f,w,v in fields(b) if f==k)
 import argparse
 a=argparse.ArgumentParser()
 a.add_argument('conversation_id')
-a.add_argument('--version-label', default='1.5.30')
+a.add_argument('--version-label', default='1.6.1')
 a.add_argument('--agents', type=Path, required=True)
 a.add_argument('--binary', type=Path, default=Path.home()/'.local/bin/agy')
-a.add_argument('--expected-limit', type=int, default=983040)
+a.add_argument('--expected-limit', type=int, default=786432)
 a.add_argument('--output', type=Path)
 args=a.parse_args()
 cid=args.conversation_id

@@ -1,80 +1,85 @@
 {
-  "version": "1.5.30",
-  "original_sha256": "6c4c301c7aaf7387d9dfd79fdee3a6807b7a65834e99b9652be7162e063c29df",
-  "patched_sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-  "size": 324162536,
+  "version": "1.6.1",
+  "original_sha256": "c32b066ef5848426612943928e3c75d1fff754600c35257762bde95b56461110",
+  "patched_sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+  "size": 347755496,
   "patches": [
     {
-      "offset": 177706584,
+      "offset": 188320184,
       "before": "000900f9",
-      "after": "d6210e14",
+      "after": "86021014",
       "label": "final merged checkpoint config"
     },
     {
-      "offset": 181411216,
-      "before": "900b40f9f10301d13f0210ebe91b0054",
+      "offset": 192517040,
+      "before": "900b40f9f10301d13f0210eb291c0054",
       "after": "e0031faae1031faae2031faac0035fd6",
       "label": "checkpoint false,nil"
     },
     {
-      "offset": 181411248,
-      "before": "e3130ea9e10b0da9e06700f9813840f9e00305aa20003fd6c01900b4e27740f9422040f9010400d1e07b40f940003fd6a01500b4051040f9651500b4e04f00f9e00305aa5f86c097e34f40f9631040f9a30000b5e3031faae4031faae5031faa0a000014",
-      "after": "040540f9c40200b4844040b99ff81771e00100549ff41771a00100549ff01771600100549ffc177120010054842416519f080071c90000549f28007180000054845000519f040071a8000054800000b404488852e401a072040c00b9000900f913def117",
-      "label": "Argon Carbon Neon window override"
+      "offset": 192517072,
+      "before": "e3130ea9e10b0da9e06700f9814440f9e00305aa20003fd6001a00b4e27740f9422840f9010400d1e07b40f940003fd6e01500b4051040f9a51500b4e04f00f9e00305aaab82bd97e34f40f9631040f9a30000b5e3031faae4031faae5031faa0a000014e10b07a9e04700f9e00303aae081bd97e30302aae40301aae50300aae04740f9e10b47a9e67f40f9660000b4cc0c40b902000014ec031faa",
+      "after": "040540f9840400b4844040b99f4c1671c00300549f741671800300549f781671400300549ff81771000300549ff41771c00200549ff01771800200549ffc1771400200549f501871000200549f581871c00100549fdc1771800100549fd81771400100549fd41771000100549f541871c00000549f5c1871800000549fe017714000005404000014600000b48401a052040c00b9000900f955fdef17",
+      "label": "Carbon Neon Hydrogen Helium 786432"
     },
     {
-      "offset": 181943332,
+      "offset": 193113648,
       "before": "02b88bd2",
       "after": "0202a0d2",
       "label": "file limit 1048576"
     },
     {
-      "offset": 181946648,
+      "offset": 193117360,
       "before": "02b88bd2",
       "after": "0202a0d2",
       "label": "file limit 1048576"
     },
     {
-      "offset": 181987092,
+      "offset": 193174016,
       "before": "e70080b9",
       "after": "4700a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 181987108,
+      "offset": 193174032,
       "before": "07c489d2",
       "after": "4700a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 181987192,
+      "offset": 193174120,
       "before": "c60080b9",
       "after": "4600a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 181987208,
+      "offset": 193174136,
       "before": "06c489d2",
       "after": "4600a0d2",
       "label": "inline budget 131072"
     },
     {
-      "offset": 181430316,
+      "offset": 192566284,
       "before": "22040036",
       "after": "21000014",
       "label": "skip hook system-message English prefix wrapper"
     }
   ],
   "models": {
-    "gemini-4-argon-high": 1417,
-    "gemini-4-argon-medium": 1418,
-    "gemini-4-argon-low": 1419,
     "gemini-4-carbon-high": 1427,
     "gemini-4-carbon-medium": 1437,
     "gemini-4-carbon-low": 1438,
     "gemini-4-neon-low": 1534,
     "gemini-4-neon-medium": 1533,
     "gemini-4-neon-high": 1532,
-    "gemini-4-neon-xhigh": 1535
+    "gemini-4-neon-xhigh": 1535,
+    "gemini-helium-high": 1556,
+    "gemini-helium-low": 1558,
+    "gemini-4-hydrogen-low": 1527,
+    "gemini-4-hydrogen-medium": 1526,
+    "gemini-4-hydrogen-high": 1525,
+    "gemini-helium-medium": 1557,
+    "gemini-helium-xhigh": 1559,
+    "gemini-4-hydrogen-xhigh": 1528
   }
 }

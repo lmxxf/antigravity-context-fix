@@ -1,135 +1,317 @@
 {
-  "gemini-4-carbon-medium": {
-    "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "13fd5544-a0f2-4550-b6e6-e9a27256179f",
-    "actual_request_limit": 786432,
-    "agents_bytes": 111299,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 111670,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
-  },
   "gemini-4-carbon-low": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "ec94183b-909f-4dea-906b-35810b23d284",
+    "version": "1.6.1",
+    "conversation_id": "f2504fec-fa58-4d2f-9419-07cf0b52bfdf",
     "actual_request_limit": 786432,
-    "agents_bytes": 111299,
+    "agents_bytes": 111730,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 111670,
+        "bytes": 112101,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
-    "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1438,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
   },
   "gemini-4-carbon-high": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "a80443d0-7b05-4d13-9d30-d65ebc1122cd",
+    "version": "1.6.1",
+    "conversation_id": "97354771-121d-4e40-8c21-ead00277ae69",
     "actual_request_limit": 786432,
-    "agents_bytes": 111299,
+    "agents_bytes": 111730,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 111670,
+        "bytes": 112101,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
-    "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1427,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
   },
-  "gemini-4-neon-low": {
+  "gemini-4-carbon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "8a1d750a-05e9-4bee-9489-6247208cf46d",
+    "version": "1.6.1",
+    "conversation_id": "0d582bce-69e9-4c7c-b3ec-0c635f987336",
     "actual_request_limit": 786432,
-    "agents_bytes": 111299,
+    "agents_bytes": 111730,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 111670,
+        "bytes": 112101,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
-    "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
-  },
-  "gemini-4-neon-high": {
-    "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "d64ac0eb-4a28-4c40-810a-212088cd3cc9",
-    "actual_request_limit": 786432,
-    "agents_bytes": 111299,
-    "sections": [
-      {
-        "title": "user_rules",
-        "bytes": 111670,
-        "contains_full_agents": true,
-        "excluded": false
-      }
-    ],
-    "response": "OK",
-    "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1437,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
   },
   "gemini-4-neon-medium": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "8d44b093-4b0d-47d4-aca4-7587af355505",
+    "version": "1.6.1",
+    "conversation_id": "e0c47121-5b9f-41b6-aa1c-b0594fda596d",
     "actual_request_limit": 786432,
-    "agents_bytes": 111299,
+    "agents_bytes": 111730,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 111670,
+        "bytes": 112101,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
-    "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1533,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-4-neon-high": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "b4b2e9e1-ec76-4064-af70-cec0dbb8d712",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1532,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-helium-high": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "582e4d33-de74-4236-8a71-0ae239cb2718",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1556,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
   },
   "gemini-4-neon-xhigh": {
     "executor_checkpoint_limit": 786432,
-    "version": "1.5.30",
-    "conversation_id": "f6f3fcc3-b8be-40aa-a648-cbe030742c7b",
+    "version": "1.6.1",
+    "conversation_id": "f2414eda-5041-4b58-a0b7-738e6a3923ab",
     "actual_request_limit": 786432,
-    "agents_bytes": 111299,
+    "agents_bytes": 111730,
     "sections": [
       {
         "title": "user_rules",
-        "bytes": 111670,
+        "bytes": 112101,
         "contains_full_agents": true,
         "excluded": false
       }
     ],
-    "response": "OK",
     "long_context_over_256k_tested": false,
-    "sha256": "bcbf4c751ff8be3e814d9111a4bf1ac85492c98ceac1171f71e269f1bc2f24c7",
-    "hook_prefix_absent": true
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1535,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-4-hydrogen-low": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "c73ee8c1-44a9-4675-ab36-367859b1cb8c",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1527,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-4-neon-low": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "9f728012-3f3e-46a5-8b39-0b506b433524",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1534,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-4-hydrogen-medium": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "c1b38383-4195-4cbb-8732-94229abb0e5b",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1526,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-helium-low": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "26e31352-47e1-4dcc-9e79-a10b03efee23",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1558,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-4-hydrogen-high": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "c352dcfa-870c-416e-a8e3-2f3fab1d3dab",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1525,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-helium-xhigh": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "0b4d9c9e-273a-4ecc-889d-8be90954062c",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1559,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-4-hydrogen-xhigh": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "3ad3baff-10f4-4ec5-a7fc-e44d9ea91fae",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1528,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
+  },
+  "gemini-helium-medium": {
+    "executor_checkpoint_limit": 786432,
+    "version": "1.6.1",
+    "conversation_id": "609ebe5c-0979-43b4-8f96-4802883032d2",
+    "actual_request_limit": 786432,
+    "agents_bytes": 111730,
+    "sections": [
+      {
+        "title": "user_rules",
+        "bytes": 112101,
+        "contains_full_agents": true,
+        "excluded": false
+      }
+    ],
+    "long_context_over_256k_tested": false,
+    "sha256": "f5a58c72b00ab52bd144fbc82f8eddc1ba20e7e406060ad1c5fa385f45bf47db",
+    "model_id": 1557,
+    "hook_reminder_preserved": true,
+    "hook_prefix_absent": true,
+    "response": "OK"
   }
 }

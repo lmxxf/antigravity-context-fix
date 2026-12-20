@@ -76,25 +76,9 @@ python3 wechat/assets/340-A/x86-linux/auto-compact.py off
 恢复归档会回到默认 `on`。脚本只接受匹配构建的完整哈希；升级后需要重新适配补丁。
 此开关仅适用于本目录的 x86_64 归档，不能套用于 ARM。
 
-## 一键恢复（换机器也能用）
+## Linux ARM64 安装
 
-先退出 agy，进入本目录，按机器架构执行（只需 Python 3 标准库）：
-
-```bash
-python3 restore-agy.py arm
-```
-
-Linux x86_64 则执行：
-
-```bash
-python3 restore-agy.py x86
-```
-
-脚本与当前工作目录无关，也可直接使用脚本的绝对路径。默认安装到 `~/.local/bin/agy`，可用 `--target /实际路径/agy` 指定其他位置。
-
-脚本会检查宿主架构、归档的 SHA256、大小和 ELF 架构；已有程序先备份到 `~/.local/share/agy-patches/`，再原子替换。已安装相同修改版时不会重复操作。校验值直接读取各架构的补丁清单，后续更新归档无需再改这个脚本。
-
-恢复后重启 agy，新建会话加载完整规则。恢复的是本仓库当前归档版本（版本见下表），不会自动适配未来新版；旧会话已丢失的历史也不会恢复。换机器时须取到ARM 的两个分片 `agy.gz.part0`、`agy.gz.part1` 或 x86 的 `agy.gz`，仅下载脚本不够。
+仓库已移除二进制归档。使用匹配的 1.6.1 原版，在本目录执行 `python3 arm-linux/fix-argon-context.py`，重启 agy 后生效。
 
 ## 为什么改一次还不行
 
@@ -130,16 +114,16 @@ python3 restore-agy.py x86
 
 ## 本目录里的东西
 
-截至 **2026-12-12**，当前归档版本如下（已核对压缩包 SHA256、补丁清单和验证记录）：
+截至 **2026-12-20**，当前归档版本如下（已核对压缩包 SHA256、补丁清单和验证记录）：
 
 | 架构 | 修改版版本 | 验证状态 |
 |---|---|---|
-| Linux ARM64 | **1.5.30** | Carbon三档及Neon四档786432及完整规则注入；未跑超过256K长会话 |
+| Linux ARM64 | **1.6.1** | Carbon、Neon、Hydrogen、Helium 十五档均为 786432，全文注入通过 |
 | Linux x86_64 | **1.5.18** | Argon 三档 983040，Carbon 三档和 Neon 四档 786432，自动压缩默认开启 |
 
 两种架构独立维护；这里记录的是仓库归档版本。
 
-- [ARM64 当前归档与维护说明](arm-linux/readme.md)：1.5.30修改版、补丁脚本、逐处字节清单、验证记录，以及下一次升级后如何重新定位。
+- [ARM64 当前归档与维护说明](arm-linux/readme.md)：1.6.1 适配、补丁脚本、逐处字节清单、验证记录，以及下一次升级后如何重新定位。
 - [x86 Linux 归档说明](x86-linux/README.md)：另一架构的独立归档，版本和验证状态以该目录说明为准。
 - [公众号原文](https://mp.weixin.qq.com/s/WaSZhgK8qG5GRbfxZgZXog)：完整排查经过。
 
@@ -448,3 +432,9 @@ export AGY_CLI_AUTO_COMPACT_OVERRIDE=786432
 Carbon Low、Medium、High 三档独立短会话均回复 OK。逐条核对 SQLite，executor 和 gen 窗口均为 786432，`user_rules` 逐字包含测试用 `AGENTS.md` 的全部 112233 字节。每条会话均有一次 hook 提醒正文，英文前缀出现 0 次。未做超过 256K 的长会话测试，也未复测跨档恢复时的面板或在原 546K 会话中续发消息。
 
 本次仅记录本机修改。原版备份为 `~/.local/share/agy-patches/agy-1.6.1.original`，补丁脚本、修改清单和验证记录在 `~/.local/share/agy-patches/1.6.1/`。仓库 `arm-macos/` 中的脚本仍适用于 1.5.32，不能直接用于 1.6.1。
+
+### 12月20日 Linux ARM64 1.6.1
+
+用 agy models 查看显示名和命令行 ID。Carbon、Neon、Hydrogen 仍用 gemini-4- 前缀，Helium 使用 gemini-helium-。补丁按请求中的模型编号覆盖这四组共 15 档，移除 Argon。保留关闭自动 checkpoint、完整规则注入和去除 hook 英文前缀。Bash 下设置 export AGY_CLI_AUTO_COMPACT_OVERRIDE=786432 会影响该终端启动的所有模型。
+
+15 档独立短请求的 executor 和 gen 均为 786432，完整加载 111730 字节 AGENTS.md，提醒正文保留且无英文前缀。另用会话 3bae4337-4576-4b92-91f2-2fb77d3aeb78 从 Carbon High 切到 Medium，执行器两轮均为 786432。未验证交互面板和超过 256K 的长会话。
